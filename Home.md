@@ -1,5 +1,3 @@
-# The MCF Gthread Library
-
 **MCF Gthread** is a threading support library for **Windows 7** and above that implements the _gthread interface set_, which is used internally both by **GCC** to provide synchronization of initialization of local static objects, and by **libstdc++** to provide C++11 threading facilities.
 
 I decide to recreate everything from scratch. Apologies for the trouble.

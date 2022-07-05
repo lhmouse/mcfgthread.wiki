@@ -1,5 +1,3 @@
-# Stop using `-fno-exceptions`
-
 ## What People Must Know Before Using Exceptions
 
 It is common for programmers to make use of exceptions. I am not going to talk about the benefit of exceptions, which is apparently off-topic for this article.

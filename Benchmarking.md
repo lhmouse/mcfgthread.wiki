@@ -1,6 +1,3 @@
-
-# Benchmarking
-
 [The test program](mutex_performance.c) was compiled and run on a **Windows 10** machine with a 10-core **Intel i9 10900K** processor.
 
 * **#THREADS**: number of threads

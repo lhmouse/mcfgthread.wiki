@@ -1,5 +1,3 @@
-# Differences between GNU, C99 and C++ `inline`
-
 |No. |`inline` type           |Out-of-line definition disposition |Out-of-line definition linkage |
 |:---|:-----------------------|:----------------------------------|:------------------------------|
 |1.1 |GNU plain `inline`  [1] |Not emitted                        |N/A                            |

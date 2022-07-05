@@ -1,5 +1,3 @@
-# Introduction to the MCF Gthread Mutex
-
 ### Synopsis
 
 The `_MCF_mutex` type in MCF Gthread is a one-pointer-size structure with fields like follows:

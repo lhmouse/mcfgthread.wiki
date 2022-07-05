@@ -1,5 +1,3 @@
-# Implementation details
-
 ### The condition variable
 
 A condition variable is implemented as an atomic counter of threads that are currently waiting on it. Initially the counter is zero, which means no thread is waiting.
