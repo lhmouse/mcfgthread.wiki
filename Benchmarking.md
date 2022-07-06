@@ -5,7 +5,7 @@
 * **SRWLOCK**: Windows `SRWLOCK`
 * **CRITICAL_SECTION**: Windows `CRITICAL_SECTION`
 * **WINPTHREAD**: winpthread `pthread_mutex_t`
-* **MCFGTHREAD**: mcfgthread `__gthread_t` with `-fno-inline`
+* **MCFGTHREAD**: mcfgthread `__gthread_mutex_t` with `-fno-inline`
 
 | #THREADS | #ITERATIONS |       SRWLOCK | CRITICAL_SECTION |    WINPTHREAD |    MCFGTHREAD |
 |---------:|------------:|--------------:|-----------------:|--------------:|--------------:|
