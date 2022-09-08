@@ -1,13 +1,13 @@
 |#   |`inline` type                                            |Out-of-line definition disposition  |Out-of-line definition linkage  |
 |:---|:--------------------------------------------------------|:-----------------------------------|:-------------------------------|
 |1.1 |C plain GNU `inline` [1]                                 |Always emitted                      |External, strong                |
-|1.2 |GNU `static inline`                                      |Emitted only when inlining fails    |Internal                        |
+|1.2 |GNU `static inline`                                      |Emitted only when inlining fails    |Internal, optional              |
 |1.3 |C GNU `extern inline` [1]<br/>C++ plain GNU `inline` [3] |Never emitted                       |N/A                             |
 |2.1 |C99 plain `inline` [2]                                   |Never emitted                       |N/A                             |
-|2.2 |C99 `static inline`                                      |Emitted only when inlining fails    |Internal                        |
+|2.2 |C99 `static inline`                                      |Emitted only when inlining fails    |Internal, optional              |
 |2.3 |C99 `extern inline` [2]                                  |Always emitted                      |External, strong                |
 |3.1 |C++ plain `inline` [3]                                   |Emitted only when inlining fails    |External, optional, weak [4]    |
-|3.2 |C++ `static inline`                                      |Emitted only when inlining fails    |Internal                        |
+|3.2 |C++ `static inline`                                      |Emitted only when inlining fails    |Internal, optional              |
 |3.3 |C++ `extern inline` [3]                                  |Emitted only when inlining fails    |External, optional, weak [4]    |
 
 [1] In GNU C, `extern inline` applies only if every declaration has an explicit `extern`.  
