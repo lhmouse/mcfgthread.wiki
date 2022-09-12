@@ -11,15 +11,15 @@ make -j$(nproc)
 ```m4sugar
 AC_INIT([package], [version], [bug-report], [tarname], [url])
 
-AC_LANG([C])                       # use `C++` if you want C++
-AC_CONFIG_SRCDIR([src/main.c])     # specify any source file
+AC_LANG([C])                     # use `C++` if you want C++
+AC_CONFIG_SRCDIR([src/main.c])   # specify any source file
 AC_CONFIG_HEADERS([config.h])
 AC_CONFIG_AUX_DIR([build-aux])
 AC_CONFIG_MACRO_DIR([m4])
-AC_PROG_CC                         # use `AC_PROG_CXX` if you want C++
+AC_PROG_CC                       # use `AC_PROG_CXX` if you want C++
 
-LT_INIT([])                        # delete this if you need not build libraries
-LT_LANG([C])                       # delete this if you need not build libraries
+LT_INIT([])        # delete this if you need not build libraries
+LT_LANG([C])       # delete this if you need not build libraries
 
 AM_INIT_AUTOMAKE([foreign subdir-objects])
 AM_SILENT_RULES([yes])
@@ -39,8 +39,8 @@ AM_CPPFLAGS = -pipe -Wall -Wextra   # C pre-processor flags
 AM_CFLAGS = -std=c99                # C compiler and linker flags
 AM_CXXFLAGS = std=c++14             # C++ compiler and linker flags
 
-AM_DEFAULT_SOURCE_EXT = .c    # use a proper suffix for test source files, to allow implicit rules apply
-LDADD =                       # add libraries that are to be built here, mainly for implicit rules for tests
+AM_DEFAULT_SOURCE_EXT = .c    # use a proper suffix for test source files, to allow implicit rules
+LDADD =                       # add libraries that are to be built, mainly for implicit rules
 
 ## Initialization
 noinst_LIBRARIES =
