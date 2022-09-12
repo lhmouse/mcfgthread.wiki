@@ -1,53 +1,9 @@
-### `.gitignore`
+### Commands to build an autotools project
 
-```text
-*~
-.*
-*.lo
-*.o
-*.so
-*.la
-*.a
-*.trs
-*.test
-*.log
-*.gch
-*.exe
-*.dll
-
-/aclocal.m4
-/autom4te.cache/
-/build-aux/
-/m4/
-/configure
-/Makefile
-/Makefile.in
-/config.h
-/config.h.in
-/config.status
-/libtool
-/stamp-h1
-/src/version.h
-/src/precompiled.x*
-
-/lib/
-/bin/
-/sbin/
-/tmp/
-/var/
-
-*.save*
-*.swp
-*.*~
-*.orig
-*.rej
-*.out
-*.tar
-*.tar.*
-*.deb
-*.stackdump
-core.*
-callgrind.*
+```shell
+autoreconf -i      # add `-f` to overwrite existing files
+./configure      #   # append for example `CFLAGS='-O3 -g'` if you need more options
+make -j$(nproc)
 ```
 
 ### `configure.ac`
@@ -79,20 +35,9 @@ ACLOCAL_AMFLAGS = -I m4
 END =
 
 ## Compiler options
-AM_CPPFLAGS = -pipe -Wall -Wextra -Isrc  \
-  -U_FORTIFY_SOURCE -D_WIN32_WINNT=0x0601 -D_POSIX_C_SOURCE=200809  \
-  -f{strict-{aliasing,overflow},merge-all-constants,fast-math}  \
-  -fno-{stack-protector,align-{functions,jumps,loops},ident}  \
-  -Werror={conversion,sign-{compare,conversion},write-strings}  \
-  -Werror={return-type,double-promotion,missing-declarations}  \
-  -W{missing-field-initializers,suggest-attribute=noreturn,shadow}  \
-  -W{switch-enum,unused-{function,label,local-typedefs}}  \
-  -Wunused-but-set-{variable,parameter}
-
-AM_CFLAGS = -std=c99  \
-  -Werror={discarded-qualifiers,incompatible-pointer-types}  \
-  -Werror={strict-prototypes,int-conversion}  \
-  -Werror=implicit-{function-declaration,int}
+AM_CPPFLAGS = -pipe -Wall -Wextra   # C pre-processor flags
+AM_CFLAGS = -std=c99                # C compiler and linker flags
+AM_CXXFLAGS = std=c++14             # C++ compiler and linker flags
 
 AM_DEFAULT_SOURCE_EXT = .c    # use a proper suffix for test source files, to allow implicit rules apply
 LDADD =                       # add libraries that are to be built here, mainly for implicit rules for tests
@@ -158,4 +103,56 @@ check_PROGRAMS +=  \
   %reldir%/test_program_1.test  \
   %reldir%/test_program_2.test  \
   ${END}
+```
+
+### `.gitignore`
+
+```text
+*~
+.*
+*.lo
+*.o
+*.so
+*.la
+*.a
+*.trs
+*.test
+*.log
+*.gch
+*.exe
+*.dll
+
+/aclocal.m4
+/autom4te.cache/
+/build-aux/
+/m4/
+/configure
+/Makefile
+/Makefile.in
+/config.h
+/config.h.in
+/config.status
+/libtool
+/stamp-h1
+/src/version.h
+/src/precompiled.x*
+
+/lib/
+/bin/
+/sbin/
+/tmp/
+/var/
+
+*.save*
+*.swp
+*.*~
+*.orig
+*.rej
+*.out
+*.tar
+*.tar.*
+*.deb
+*.stackdump
+core.*
+callgrind.*
 ```
