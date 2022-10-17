@@ -11,6 +11,6 @@
 |3.3 |C++ `extern inline` [3]                                  |Emitted only when inlining fails    |External, optional, weak [4]    |
 
 [1] In GNU C, `extern inline` applies only if _every declaration_ has an explicit `extern`.  
-[2] In C99, `extern inline` applies if _any declaration_ has an explicit `extern`.  
+[2] In C99, `extern inline` applies if _any declaration_ has an explicit `extern` or has no `inline`.  
 [3] In C++ `extern` is implied if `static` is not specified, except for member functions, apparently.  
 [4] On Windows `.weak` symbols may be emitted as `.linkonce` sections instead.  
