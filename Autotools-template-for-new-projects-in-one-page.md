@@ -9,14 +9,14 @@ make -j$(nproc)
 ### `configure.ac`
 
 ```m4sugar
-AC_INIT([package], [version], [bug-report], [tarname], [url])
+AC_INIT([my_project], [version], [bug-report], [tarname], [url])
 
-AC_LANG([C])                     # use `C++` if you want C++
-AC_CONFIG_SRCDIR([src/main.c])   # specify any source file
+AC_LANG([C])                            # use `C++` if you want C++
+AC_CONFIG_SRCDIR([my_project/main.c])   # specify any source file
 AC_CONFIG_HEADERS([config.h])
 AC_CONFIG_AUX_DIR([build-aux])
 AC_CONFIG_MACRO_DIR([m4])
-AC_PROG_CC                       # use `AC_PROG_CXX` if you want C++
+AC_PROG_CC                              # use `AC_PROG_CXX` if you want C++
 
 LT_INIT([])        # delete this if you need not build libraries
 LT_LANG([C])       # delete this if you need not build libraries
@@ -62,34 +62,34 @@ EXTRA_DIST =
 TESTS = ${check_PROGRAMS}
 
 ## Programs and libraries
-include src/Makefile.inc.am
+include my_project/Makefile.inc.am
 
 ## Tests
 include test/Makefile.inc.am
 ```
 
-### `src/Makefile.inc.am`
+### `my_project/Makefile.inc.am`
 
 ```makefile
+## Installable binary files
+lib_LTLIBRARIES += lib/libmylibrary.la
+bin_PROGRAMS += bin/myprogram
+
 ## Installable headers
-include_mylibrarydir = ${includedir}/mylibrary
-include_mylibrary_HEADERS =  \
+nobase_include_HEADERS =  \
   %reldir%/header_1.h  \
   %reldir%/header_2.h  \
   ${END}
 
-## Installable libraries
+## Source files
 ##   Use `noinst_LIBRARIES` (not `noinst_LTLIBRARIES`) for libraries that are
-##   not going to be installed. SOURCES should include generated files.
-lib_LTLIBRARIES += lib/libmylibrary.la
+##   not going to be installed. SOURCES should include generated files. These
+##   should include generated files.
 lib_libmylibrary_la_SOURCES =  \
   %reldir%/mylibrary_source_1.c  \
   %reldir%/mylibrary_source_2.c  \
   ${END}
 
-## Installable libraries
-##   SOURCES should include generated files.
-bin_PROGRAMS += bin/myprogram
 bin_myprogram_SOURCES =  \
   %reldir%/myprogram_source_1.c  \
   %reldir%/myprogram_source_2.c  \
@@ -134,8 +134,8 @@ check_PROGRAMS +=  \
 /config.status
 /libtool
 /stamp-h1
-/src/version.h
-/src/precompiled.x*
+/my_project/version.h
+/my_project/precompiled.x*
 
 /lib/
 /bin/
