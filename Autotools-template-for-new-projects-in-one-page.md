@@ -76,12 +76,13 @@ lib_LTLIBRARIES += lib/libmylibrary.la
 bin_PROGRAMS += bin/myprogram
 
 ## Installable headers
+##  These should include generated files.
 nobase_include_HEADERS =  \
   %reldir%/header_1.h  \
   %reldir%/header_2.h  \
   ${END}
 
-## Source files
+## Source files and non-installable headers
 ##   Use `noinst_LIBRARIES` (not `noinst_LTLIBRARIES`) for libraries that are
 ##   not going to be installed. SOURCES should include generated files. These
 ##   should include generated files.
