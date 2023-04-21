@@ -1,19 +1,13 @@
-# autotools
+# GCC and Clang
 
-### configure.ac
-
-```m4
-AC_CHECK_DECL([__i386__], AS_VAR_SET([host_asm_opt], ["-masm=intel -msse2 -mfpmath=sse"]))
-AC_CHECK_DECL([__amd64__], AS_VAR_SET([host_asm_opt], ["-masm=intel"]))
+```text
+gcc -masm=intel  ...
+clang -masm=intel  ...
 ```
 
-### Makefile.am
+# GDB
 
-```makefile
-AM_CPPFLAGS = @host_asm_opt@
-```
-
-# .gdbibit
+### .gdbibit
 
 ```text
 set pagination off
@@ -22,4 +16,24 @@ tui new-layout hsplit {-horizontal src 1 asm 1 } 2 cmd 1
 layout hsplit
 focus cmd
 set pagination on
+```
+
+# objdump
+
+```
+objdump -M intel  ... 
+```
+
+# autotools
+
+### configure.ac
+
+```m4
+AC_CHECK_DECL([__i386__], AS_VAR_SET([host_asm_opt], ["-masm=intel -msse2 -mfpmath=sse"]))
+AC_CHECK_DECL([__amd64__], AS_VAR_SET([host_asm_opt], ["-masm=intel"]))
+```
+### Makefile.am
+
+```makefile
+AM_CPPFLAGS = @host_asm_opt@
 ```
