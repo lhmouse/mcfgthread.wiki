@@ -1,5 +1,7 @@
 # GCC and Clang
 
+### command line
+
 ```text
 gcc -masm=intel  ...
 clang -masm=intel  ...
@@ -19,6 +21,8 @@ set pagination on
 ```
 
 # objdump
+
+### command line
 
 ```
 objdump -M intel  ... 
