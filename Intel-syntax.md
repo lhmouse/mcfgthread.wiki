@@ -36,6 +36,7 @@ objdump -M intel  ...
 AC_CHECK_DECL([__i386__], AS_VAR_SET([host_asm_opt], ["-masm=intel -msse2 -mfpmath=sse"]))
 AC_CHECK_DECL([__amd64__], AS_VAR_SET([host_asm_opt], ["-masm=intel"]))
 ```
+
 ### Makefile.am
 
 ```makefile
