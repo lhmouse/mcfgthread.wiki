@@ -1,7 +1,7 @@
 ### Commands to build an autotools project
 
 ```shell
-autoreconf -i      # add `-f` to overwrite existing files
+autoreconf -i    # add `-f` to overwrite existing files
 ./configure      #   # append for example `CFLAGS='-O3 -g'` if you need more options
 make -j$(nproc)
 ```
