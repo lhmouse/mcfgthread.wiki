@@ -1,4 +1,4 @@
-# The AT&T syntax for x86 is a horrible mistake. The decision to put up with that piece of evilness is even more horrible.
+# The AT&T syntax is a horrible mistake. The decision to put up with that piece of evilness is even more horrible.
 
 1. `xmm0 = xmm1 * xmm2 + xmm3`
     * should read `vfmaddpd xmm0, xmm1, xmm2, xmm3`,
