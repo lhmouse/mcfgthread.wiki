@@ -5,7 +5,7 @@
     * instead of `vfmaddpd %xmm3, %xmm2, %xmm1, %xmm0`.
 2. `IF eax IS GREATER THAN ecx THEN GO TO label`
     * should read `cmp eax, ecx; jg label`,
-    * instead of `cmpl %ecx, %eax; jg label` which Plan 9 dogs [seem to have been aware](https://cmc.gitbook.io/go-internals/chapter-i-go-assembly) but they refuse to correct all the others.
+    * instead of `cmpl %ecx, %eax; jg label` which Plan 9 dogs [seem to have been aware of](https://cmc.gitbook.io/go-internals/chapter-i-go-assembly), but they refuse to correct all the others.
 3. `st(3) -= st`
     * should read `fsub st(3), st`,
     * instead of `fsubr %st, %st(3)` which has [the bug only because of its retardness about order of operands](https://sourceware.org/binutils/docs/as/i386_002dBugs.html).
