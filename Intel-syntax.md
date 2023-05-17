@@ -13,6 +13,8 @@
     * should read `lea eax, dword ptr [rcx + rdx * 2 + 42]`,
     * instead of `leal 42(%rcx,%rdx,2), %eax`.
 
+It was Plan 9 dogs [who couldn't stop making mistakes](https://codereview.appspot.com/133740043#msg6) and earned consequent infamy for themselves.
+
 And [Why no one should use the AT&T syntax ever, for any reason, under any circumstances](https://outerproduct.net/2021-02-13_att-asm.html):
 
 > _Everybody_ uses Intel! And I mean, everybody. Every assembler, every disassembler, every reverse-engineering tool, every debugger. Documentation from Intel and AMD’s official manuals, as well as most of the unofficial ones. Inline assemblers for the D, Rust, and Zig reference compilers, and Microsoft’s C compiler.
