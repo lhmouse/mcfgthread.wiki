@@ -13,7 +13,7 @@ alias clang++='clang++ -masm=intel'
 
 ## GDB
 
-### .gdbibit
+### ~/.gdbibit
 
 ```text
 set pagination off
