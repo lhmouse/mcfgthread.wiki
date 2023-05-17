@@ -1,13 +1,17 @@
-# GCC and Clang
+# The AT&T syntax for x86 is a horrible mistake. The decision to put up with that piece of evilness is even more horrible.
 
-### command line
+## GCC and Clang
 
-```text
-gcc -masm=intel  ...
-clang -masm=intel  ...
+### ~/.bashrc
+
+```sh
+alias gcc='gcc -masm=intel'
+alias g++='g++ -masm=intel'
+alias clang='clang -masm=intel'
+alias clang++='clang++ -masm=intel'
 ```
 
-# GDB
+## GDB
 
 ### .gdbibit
 
@@ -20,15 +24,22 @@ focus cmd
 set pagination on
 ```
 
-# objdump
+## objdump & kcachegrind
 
-### command line
+### ~/.bashrc
 
+```sh
+alias objdump='objdump -Mintel'
+OBJDUMP='objdump -Mintel'
 ```
-objdump -M intel  ... 
+
+### (and globally; you need root) /etc/environment 
+
+```sh
+OBJDUMP='objdump -Mintel'
 ```
 
-# autotools
+## autotools
 
 ### configure.ac
 
