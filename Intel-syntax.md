@@ -35,12 +35,10 @@ alias clang++='clang++ -masm=intel'
 ### ~/.gdbibit
 
 ```text
-set pagination off
 set disassembly-flavor intel
 tui new-layout hsplit {-horizontal src 1 asm 1 } 2 cmd 1
 layout hsplit
 focus cmd
-set pagination on
 ```
 
 ## objdump & kcachegrind
