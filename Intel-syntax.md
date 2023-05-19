@@ -48,14 +48,14 @@ focus cmd
 ### ~/.bashrc
 
 ```sh
-alias objdump='objdump -Mintel'
-OBJDUMP='objdump -Mintel'
+alias objdump='objdump -Mintel-mnemonic'
+OBJDUMP='objdump -Mintel-mnemonic'
 ```
 
 ### (and globally; you need root) /etc/environment 
 
 ```sh
-OBJDUMP='objdump -Mintel'
+OBJDUMP='objdump -Mintel-mnemonic'
 ```
 
 ## autotools
