@@ -19,7 +19,7 @@ And [Why no one should use the AT&T syntax ever, for any reason, under any circu
 
 > _Everybody_ uses Intel! And I mean, everybody. Every assembler, every disassembler, every reverse-engineering tool, every debugger. Documentation from Intel and AMD’s official manuals, as well as most of the unofficial ones. Inline assemblers for the D, Rust, and Zig reference compilers, and Microsoft’s C compiler.
 > 
-> Everybody except for GCC and the GNU toolchain (and its clones, Clang and TCC), who just have to be different.[8](https://outerproduct.net/2021-02-13_att-asm.html#f8) All the cool kids are doing it, why won’t you? Even assemblers for other architectures use syntax that looks a lot like Intel syntax. Even the Plan [9](https://outerproduct.net/2021-02-13_att-asm.html#f9) assembler, made by many of the same AT&T employees who made Unix and the original AT&T assembler, walks back on some of AT&T’s horrible mistakes (though unfortunately none of the important ones).[9](https://outerproduct.net/2021-02-13_att-asm.html#f9)
+> Everybody except for GCC and the GNU toolchain (and its clones, Clang and TCC), who just have to be different.[8](https://outerproduct.net/2021-02-13_att-asm.html#f8) All the cool kids are doing it, why won’t you? Even assemblers for other architectures use syntax that looks a lot like Intel syntax. Even the Plan 9 assembler, made by many of the same AT&T employees who made Unix and the original AT&T assembler, walks back on some of AT&T’s horrible mistakes (though unfortunately none of the important ones).[9](https://outerproduct.net/2021-02-13_att-asm.html#f9)
 
 ## GCC and Clang
 
