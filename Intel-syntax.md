@@ -1,4 +1,4 @@
-## The AT&T syntax is a horrible mistake. The decision to put up with that piece of evilness is even more horrible.
+# The AT&T syntax is a horrible mistake. The decision to put up with that piece of evilness is even more horrible.
 
 1. `xmm0 = xmm1 * xmm2 + xmm3`
     * should read `vfmaddpd xmm0, xmm1, xmm2, xmm3`,
@@ -13,7 +13,7 @@
     * should read `lea eax, dword ptr [rcx + rdx * 2 + 42]`,
     * instead of `leal 42(%rcx,%rdx,2), %eax`.
 
-## It was Plan 9 dogs [who couldn't stop making mistakes](https://codereview.appspot.com/133740043#msg6) and earned consequent infamy for themselves.
+It was Plan 9 dogs [who couldn't stop making mistakes](https://codereview.appspot.com/133740043#msg6) and earned consequent infamy for themselves.
 
 And [Why no one should use the AT&T syntax ever, for any reason, under any circumstances](https://outerproduct.net/2021-02-13_att-asm.html):
 
