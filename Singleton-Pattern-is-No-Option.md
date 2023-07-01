@@ -12,7 +12,7 @@ serve_request(uint32_t user_id)
   }
 ```
 
-So what's the problem about this? One may expect a critical long-running process can be reconfigured without being restarted (`sudo systemctl daemon-reload` is a good example). This is usually served by a `reload()` function:
+So what's the problem about this? One may expect a critical long-running process to be able to be reconfigured without a restart (`sudo systemctl daemon-reload` is a good example). This is usually served by a `reload()` function:
 ```c++
 void
 reload_all_modules()
