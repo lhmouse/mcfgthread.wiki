@@ -4,7 +4,12 @@ Suppose I have a fictional program that serves as a user database. There are som
 
 The design is basing on a reasonable assumption that data are centralized. For example, when I need data about a specific user, I can do:
 ```c++
+void
+serve_request(uint32_t user_id)
+  {
     shared_ptr<User> user = User_Manager::instance().find_user_by_id(user_id);
+    // ... ...
+  }
 ```
 
 So what's the problem about this? One may expect a critical long-running process can be reconfigured without being restarted (`sudo systemctl daemon-reload` is a good example). This is usually served by a `reload()` function:
