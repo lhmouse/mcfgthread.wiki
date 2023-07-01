@@ -1,4 +1,4 @@
-[The singleton pattern](https://en.wikipedia.org/wiki/Singleton_pattern) has been both famous and infamous for many years. In this article I will show you a tiny example why they are bad.
+[The singleton pattern](https://en.wikipedia.org/wiki/Singleton_pattern) has been both famous and infamous for many years. In this article I will show you a tiny example why it is bad.
 
 Suppose I have a fictional program that serves as a user database. There are some necessary classes, such as `User_Data_Manager`, `Client_Connection_Manager`, and `Configuration_Manager`. I know [these names are horrific](https://blog.codinghorror.com/i-shall-call-it-somethingmanager/) but let's ignore that for now.
 
