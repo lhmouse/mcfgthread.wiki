@@ -15,7 +15,7 @@ The _general utilities_ header
 
 * brings <u>complex</u> standard types, such as `std::ostream`, by including <ostream>.
 * declares functions that are commonly used by other <u>source files</u>.
-* <u>shall not</u> be included by other <u>headers</u> from the same project.
+* <u>shall not</u> be included by other <u>headers</u> from <u>the same</u> project.
 * should be included as the <u>last</u> header by other <u>source files</u>.
 
 ### precompiled.h
