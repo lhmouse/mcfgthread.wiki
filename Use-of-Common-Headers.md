@@ -14,7 +14,7 @@ The _forward declarations_ header
 The _general utilities_ header
 
 * brings <u>complex</u> standard types, such as `std::ostream`, by including <ostream>.
-* declares functions that are commonly used by other <u>source files</u>.
+* declares functions that are commonly used by all <u>source files</u>.
 * <u>shall not</u> be included by other <u>headers</u> from <u>the same</u> project.
 * should be included as the <u>last</u> header by other <u>source files</u>.
 
@@ -24,4 +24,4 @@ The _pre-compiled_ header
 
 * includes many potential dependencies, such as \<vector\> and \<algorithm\>.
 * <u>shall not</u> be included by any <u>headers</u>.
-* should be included as the <u>first</u> header by other <u>source files</u>.
+* should be included as the <u>first</u> header by all <u>source files</u>.
