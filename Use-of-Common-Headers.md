@@ -4,7 +4,7 @@ There are three types of common headers:
 
 The _forward declarations_ header
 
-* brings <u>simple</u> standard types, such as `size_t` and `int32_t`, by including <stddef.h> and <stdint.h>, respectively.
+* brings <u>simple</u> standard types, such as `size_t` and `int32_t`, by including \<stddef.h\> and \<stdint.h\>, respectively.
 * declares inline functions and macros that are utilized by other <u>headers</u>, such as `max()`.
 * should be included as the <u>first</u> header by other <u>headers</u>.
 * provides forward declarations for everything from <u>the same</u> project.
@@ -22,6 +22,6 @@ The _general utilities_ header
 
 The _pre-compiled_ header
 
-* includes many potential dependencies, such as <vector> and <algorithm>.
+* includes many potential dependencies, such as \<vector\> and \<algorithm\>.
 * <u>shall not</u> be included by any <u>headers</u>.
 * should be included as the <u>first</u> header by other <u>source files</u>.
