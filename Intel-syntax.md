@@ -34,7 +34,7 @@ alias clang++='clang++ -masm=intel'
 
 ## GDB
 
-### ~/.gdbibit
+### ~/.gdbinit
 
 ```text
 set disassembly-flavor intel
