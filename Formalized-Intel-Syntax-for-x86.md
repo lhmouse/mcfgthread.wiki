@@ -64,7 +64,8 @@ This RFC proposes formalization of the Intel syntax, by disallowing certain cons
 
 3. For instructions with a dummy memory operand (`LEA`, `NOP`, etc.) and those with an uncommon size (`FXSAVE`/`FXRSTOR`, `FNSAVE`/`FNRSTOR`, etc.), `BYTE PTR` shall be used.
     ```asm
-    NOP DWORD PTR [RAX], EAX               ; valid: 0F 1F 00
+    NOP DWORD PTR [RAX], EAX               ; invalid: use `BYTE PTR`
+    NOP BYTE PTR [RAX], EAX                ; valid: 0F 1F 00
     ```
 
 4. The base, index, scale and displacement parts of a memory operand shall appear uniformly. The displacement comes first, immediately following the mode specifier. If there is at least a base or index register, they are all placed in a pair of square brackets. This idea is also shared with GAS syntax.
