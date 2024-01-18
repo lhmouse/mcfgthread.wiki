@@ -64,8 +64,8 @@ This RFC proposes formalization of the Intel syntax, by disallowing certain cons
     MOV EAX, RCX                           ; invalid: operand size mismatch
     MOV EAX, OFFSET RCX                    ; valid: `movl $RCX, %eax`
     MOV EAX, DWORD PTR [RCX]               ; valid: `movl (%rcx), %eax`
-    MOV EAX, DWORD PTR RCX                 ; valid: `movl rcx, %eax`
-    MOV EAX, DWORD PTR RCX[RIP+10]         ; valid: `movl rcx+10(%rip), %eax`
+    MOV EAX, DWORD PTR RCX                 ; valid: `movl RCX, %eax`
+    MOV EAX, DWORD PTR RCX[RIP+10]         ; valid: `movl RCX+10(%rip), %eax`
     ```
 
 4. For instructions with a dummy memory operand (`LEA`, `NOP`, etc.) and those with an uncommon size (`FXSAVE`/`FXRSTOR`, `FNSAVE`/`FNRSTOR`, etc.), `BYTE PTR` shall be used.
