@@ -69,7 +69,7 @@ This RFC proposes formalization of the Intel syntax, by disallowing certain cons
     ```
 
 4. RIP-relative operands must have `RIP` as the base register.
-    ```
+    ```asm
     MOV EBX, DWORD PTR foo                 ; valid: `movl RAM_START, %ebx`
                                            ; note: might cause linker errors on x86-64
     MOV EBX, DWORD PTR foo[RIP]            ; valid: `movl RAM_START(%rip), %ebx`
