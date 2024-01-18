@@ -1,4 +1,4 @@
-# Motivation
+# The Motivation
 
 The assembly language for x86 and x86-64 involves two major variations of syntax: the _Microsoft assembler (MASM) syntax_ and the _GNU assembler (GAS) syntax_. The MASM syntax, also known as the _Intel syntax_, is prescriptive in Intel Software Developer Manual, and is used extensively by many non-GNU tools. The GNU syntax, also known as the _AT&T syntax_, derives from PDP-11 assembly to create Unix, and is default and dominant in the post-Unix world.
 
@@ -17,16 +17,54 @@ MOV EBX, RAM_START
 
 This is ambiguous in two ways. First, it could be interpreted as either of
 ```asm
-MOV EBX, OFFSET RAM_START        ; movl $RAM_START, %ebx
-MOV EBX, DWORD PTR [RAM_START]   ; movl RAM_STAR, %ebx
+MOV EBX, OFFSET RAM_START         ; movl $RAM_START, %ebx
+MOV EBX, DWORD PTR [RAM_START]    ; movl RAM_STAR, %ebx
 ```
 
 Second, on x86-64 the address might be RIP-relative or absolute, as in
-```text
-8B 1D    78 56 34 12        ; movl 0x12345678(%rip), %ebx
-8B 1C 25 78 56 34 12        ; movl 0x12345678, %ebx
+```asm
+MOV EBX, DWORD PTR [RAM_START]    ; x86 absolute:          8B 1D    78 56 34 12   ; movl 0x12345678, %ebx
+                                  ; x86-64 RIP-relative:   8B 1D    78 56 34 12   ; movl 0x12345678(%rip), %ebx
+                                  ; x86-64 absolute:       8B 1C 25 78 56 34 12   ; movl 0x12345678, %ebx
 ```
 
+The first issue here is solved by interpreting it as an indirect reference, but the ambiguity may still arise if the symbol results from a high-level language, such as C.
 
-[^1]: https://gcc.gnu.org/bugzilla/show_bug.cgi?id=53929
-[^2]: https://sourceware.org/binutils/docs/as/i386_002dBugs.html
+When targeting x86, the Microsoft compiler decorates C identifiers: External names that denote objects or functions with the `__cdecl` or `__stdcall` calling convention are prefixed with an underscore `_`; external names that denote functions with the `__fastcall` or `__vectorcall` calling convention are prefixed with an at symbol `@`. This technique prevents symbols from conflicting with keywords in assembly.
+
+But it is no longer the case for x86-64 (as well as ARM and ARM64). If a user declares an external variable with the name `RSI`, the compiler may generate the ambiguous and incorrect
+```asm
+MOV EAX, DWORD PTR [RSI]    ; movl (%rsi), %eax   ; incorrectly parsed as this
+                            ; movl rsi, %eax      ; should be this
+```
+
+This RFC proposes formalization of the Intel syntax, by disallowing certain constructions to resolve ambiguity.
+
+# The Proposal
+
+1. Indirect references shall always contain a mode specifier. Plain brackets are no longer allowed.
+```asm
+MOV EAX, [RCX]                        ; invalid syntax
+MOV EAX, DWORD PTR [RCX]              ; valid: movl (%rcx), %eax
+VMULPD ZMM0, ZMM1, QWORD BCST [RCX]   ; valid: vmulpd (%rcx){1to8}, %zmm1, %zmm0
+```
+
+2. If an identifier follows `PTR`, `BCAST` or `OFFSET`, then it is always treated as a symbol, even when it is a keyword.
+```asm
+MOV EAX, printf                       ; invalid: `printf` is not a known register
+MOV EAX, OFFSET printf                ; valid: movl $printf, %eax
+MOV EAX, RCX                          ; invalid: operand size mismatch
+MOV EAX, OFFSET RCX                   ; valid: movl $RCX, %eax
+MOV EAX, DWORD PTR [RCX]              ; valid: movl (%rcx), %eax
+MOV EAX, DWORD PTR RCX                ; valid: movl rcx, %eax
+MOV EAX, DWORD PTR RCX[RIP + 10]      ; valid: movl rcx+10(%rip), %eax
+```
+
+3. For instructions with dummy memory operands (`LEA`, `NOP`, etc.) and those with an uncommon size (`FXSAVE`/`FXRSTOR`, `FNSAVE`/`FNRSTOR`, etc.), `BYTE PTR` shall be used.
+```asm
+NOP DWORD PTR [RAX], EAX         ; valid: 0F 1F 00
+```
+
+# External Links
+
+1. GCC [Bug 53929 - [meta-bug] -masm=intel with global symbol](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=53929)
