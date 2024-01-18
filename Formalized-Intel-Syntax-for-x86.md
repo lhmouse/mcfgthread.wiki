@@ -76,9 +76,9 @@ This RFC proposes formalization of the Intel syntax, by disallowing certain cons
 
 5. RIP-relative operands must have `RIP` as the base register.
     ```asm
-    MOV EBX, DWORD PTR foo                 ; valid: `movl RAM_START, %ebx`
+    MOV EBX, DWORD PTR foo                 ; valid: `movl foo, %ebx`
                                            ; note: might cause linker errors on x86-64
-    MOV EBX, DWORD PTR foo[RIP]            ; valid: `movl RAM_START(%rip), %ebx`
+    MOV EBX, DWORD PTR foo[RIP]            ; valid: `movl foo(%rip), %ebx`
     ```
 
 6. The base, index, scale and displacement parts of a memory operand shall appear uniformly. The displacement comes first, immediately following the mode specifier. If there is at least a base or index register, they are all placed in a pair of square brackets. This idea is also shared with GAS syntax.
