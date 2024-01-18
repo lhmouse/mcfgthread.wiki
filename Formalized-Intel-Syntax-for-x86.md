@@ -24,9 +24,9 @@ MOV EBX, DWORD PTR [RAM_START]    ; `movl RAM_START, %ebx`
 Second, on x86-64 the address might be RIP-relative or absolute, as in
 ```asm
 MOV EBX, DWORD PTR [RAM_START]
-         ; x86    absolute       ; 8B 1D    RAM_START   ; `movl RAM_START, %ebx`
-         ; x86-64 RIP-relative   ; 8B 1D    RAM_START   ; `movl RAM_START(%rip), %ebx`
-         ; x86-64 absolute       ; 8B 1C 25 RAM_START   ; `movl RAM_START, %ebx`
+          ; x86    absolute       ; 8B 1D    RAM_START   ; `movl RAM_START, %ebx`
+          ; x86-64 RIP-relative   ; 8B 1D    RAM_START   ; `movl RAM_START(%rip), %ebx`
+          ; x86-64 absolute       ; 8B 1C 25 RAM_START   ; `movl RAM_START, %ebx`
 ```
 
 The first issue here is solved by interpreting it as an indirect reference, but the ambiguity may still arise if the symbol results from a high-level language, such as C.
