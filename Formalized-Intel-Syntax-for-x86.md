@@ -56,7 +56,7 @@ This RFC proposes formalization of the Intel syntax, by disallowing certain cons
 2. Overriding segment registers shall occur before the operand size and mode specifier.
     ```asm
     MOV EAX, DWORD PTR CS:[RCX]            ; maybe invalid: symbol name cannot contain `:`
-    MOV EAX, CS: DWORD PTR [RCX]           ; valid: `movl %cs:(%rcx), %eax`
+    MOV EAX, CS:DWORD PTR [RCX]            ; valid: `movl %cs:(%rcx), %eax`
     ```
 
 3. If an identifier follows `PTR`, `BCAST` or `OFFSET`, then it is always treated as a symbol, even when it is a keyword. In other words, only registers are enclosed within brackets. This idea is shared with GAS syntax.
