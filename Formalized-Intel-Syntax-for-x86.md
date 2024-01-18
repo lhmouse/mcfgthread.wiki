@@ -53,7 +53,13 @@ This RFC proposes formalization of the Intel syntax, by disallowing certain cons
     LEA RAX, BYTE PTR bx[RIP]              ; valid: `leaq bx(%rip), %rax`
     ```
 
-2. If an identifier follows `PTR`, `BCAST` or `OFFSET`, then it is always treated as a symbol, even when it is a keyword. In other words, only registers are enclosed within brackets. This idea is shared with GAS syntax.
+2. Overriding segment registers shall occur before the operand size and mode specifier.
+    ```asm
+    MOV EAX, DWORD PTR CS:[RCX]            ; maybe invalid: symbol name cannot contain `:`
+    MOV EAX, CS:DWORD PTR [RCX]            ; valid: `movl %cs:(%rcx), %eax`
+    ```
+
+3. If an identifier follows `PTR`, `BCAST` or `OFFSET`, then it is always treated as a symbol, even when it is a keyword. In other words, only registers are enclosed within brackets. This idea is shared with GAS syntax.
     ```asm
     MOV EAX, printf                        ; invalid: `printf` is not a known register
     MOV EAX, OFFSET printf                 ; valid: `movl $printf, %eax`
@@ -64,20 +70,20 @@ This RFC proposes formalization of the Intel syntax, by disallowing certain cons
     MOV EAX, DWORD PTR RCX[RIP+10]         ; valid: `movl rcx+10(%rip), %eax`
     ```
 
-3. For instructions with a dummy memory operand (`LEA`, `NOP`, etc.) and those with an uncommon size (`FXSAVE`/`FXRSTOR`, `FNSAVE`/`FNRSTOR`, etc.), `BYTE PTR` shall be used.
+4. For instructions with a dummy memory operand (`LEA`, `NOP`, etc.) and those with an uncommon size (`FXSAVE`/`FXRSTOR`, `FNSAVE`/`FNRSTOR`, etc.), `BYTE PTR` shall be used.
     ```asm
     NOP DWORD PTR [RAX], EAX               ; invalid: `BYTE PTR` is requred
     NOP BYTE PTR [RAX], EAX                ; valid: 0F 1F 00
     ```
 
-4. RIP-relative operands must have `RIP` as the base register.
+5. RIP-relative operands must have `RIP` as the base register.
     ```asm
     MOV EBX, DWORD PTR foo                 ; valid: `movl RAM_START, %ebx`
                                            ; note: might cause linker errors on x86-64
     MOV EBX, DWORD PTR foo[RIP]            ; valid: `movl RAM_START(%rip), %ebx`
     ```
 
-5. The base, index, scale and displacement parts of a memory operand shall appear uniformly. The displacement comes first, immediately following the mode specifier. If there is at least a base or index register, they are all placed in a pair of square brackets. This idea is also shared with GAS syntax.
+6. The base, index, scale and displacement parts of a memory operand shall appear uniformly. The displacement comes first, immediately following the mode specifier. If there is at least a base or index register, they are all placed in a pair of square brackets. This idea is also shared with GAS syntax.
     ```asm
     MOV ECX, DWORD PTR [RSI+RDI*4+field]   ; invalid: `field` is not a known register
     MOV ECX, DWORD PTR field[RSI+RDI*4]    ; valid: `movl field(%rsi,%rdi,4), %ecx`
