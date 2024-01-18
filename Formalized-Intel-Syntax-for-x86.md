@@ -24,9 +24,9 @@ MOV EBX, DWORD PTR [RAM_START]    ; `movl RAM_START, %ebx`
 Second, on x86-64 the address might be RIP-relative or absolute, as in
 ```asm
 MOV EBX, DWORD PTR [RAM_START]
-    ; x86    absolute       : 8B 1D    RAM_START   ; `movl RAM_START, %ebx`
-    ; x86-64 RIP-relative   : 8B 1D    RAM_START   ; `movl RAM_START(%rip), %ebx`
-    ; x86-64 absolute       : 8B 1C 25 RAM_START   ; `movl RAM_START, %ebx`
+         ; x86    absolute       ; 8B 1D    RAM_START   ; `movl RAM_START, %ebx`
+         ; x86-64 RIP-relative   ; 8B 1D    RAM_START   ; `movl RAM_START(%rip), %ebx`
+         ; x86-64 absolute       ; 8B 1C 25 RAM_START   ; `movl RAM_START, %ebx`
 ```
 
 The first issue here is solved by interpreting it as an indirect reference, but the ambiguity may still arise if the symbol results from a high-level language, such as C.
@@ -46,11 +46,12 @@ This RFC proposes formalization of the Intel syntax, by disallowing certain cons
 1. Indirect references shall always contain a mode specifier. Plain brackets are no longer allowed.
     ```asm
     MOV EAX, [RCX]                         ; invalid syntax
-    MOV EAX, DWORD PTR [RCX]               ; `valid: movl (%rcx), %eax`
-    VMULPD ZMM0, ZMM1, QWORD BCST [RCX]    ; `valid: vmulpd (%rcx){1to8}, %zmm1, %zmm0`
+    MOV EAX, DWORD [RCX]                   ; invalid syntax
+    MOV EAX, DWORD PTR [RCX]               ; valid: `movl (%rcx), %eax`
+    VMULPD ZMM0, ZMM1, QWORD BCST [RCX]    ; valid: `vmulpd (%rcx){1to8}, %zmm1, %zmm0`
     ```
 
-2. If an identifier follows `PTR`, `BCAST` or `OFFSET`, then it is always treated as a symbol, even when it is a keyword. In other words, only registers are enclosed within brackets.
+2. If an identifier follows `PTR`, `BCAST` or `OFFSET`, then it is always treated as a symbol, even when it is a keyword. In other words, only registers are enclosed within brackets. This idea is shared with GAS syntax.
     ```asm
     MOV EAX, printf                        ; invalid: `printf` is not a known register
     MOV EAX, OFFSET printf                 ; valid: `movl $printf, %eax`
@@ -66,7 +67,7 @@ This RFC proposes formalization of the Intel syntax, by disallowing certain cons
     NOP DWORD PTR [RAX], EAX               ; valid: 0F 1F 00
     ```
 
-4. The base, index, scale and displacement parts of a memory operand shall appear uniformly. The displacement comes first, immediately following the mode specifier. If there is at least a base or index register, they are all placed in a pair of square brackets.
+4. The base, index, scale and displacement parts of a memory operand shall appear uniformly. The displacement comes first, immediately following the mode specifier. If there is at least a base or index register, they are all placed in a pair of square brackets. This idea is also shared with GAS syntax.
     ```asm
     MOV ECX, DWORD PTR [RSI+RDI*4+field]   ; invalid: `field` is not a known register
     MOV ECX, DWORD PTR field[RSI+RDI*4]    ; valid: `movl field(%rsi,%rdi,4), %ecx`
