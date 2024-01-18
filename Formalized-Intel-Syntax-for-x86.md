@@ -49,7 +49,7 @@ This RFC proposes formalization of the Intel syntax, by disallowing certain cons
     MOV EAX, DWORD [RCX]                   ; invalid: mode specifier is required
     MOV EAX, DWORD PTR [RCX]               ; valid: `movl (%rcx), %eax`
     VMULPD ZMM0, ZMM1, QWORD BCST [RCX]    ; valid: `vmulpd (%rcx){1to8}, %zmm1, %zmm0`
-    lea	rax, bx[rip]                       ; invalid: operand size and mode specifier are required
+    lea rax, bx[rip]                       ; invalid: operand size and mode specifier are required
     lea rax, BYTE PTR bx[RIP]              ; valid: `leaq bx(%rip), %rax`
     ```
 
