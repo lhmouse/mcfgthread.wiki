@@ -18,7 +18,7 @@ MOV EBX, RAM_START
 This is ambiguous in two ways. First, it could be interpreted as either of
 ```asm
 MOV EBX, OFFSET RAM_START         ; `movl $RAM_START, %ebx`
-MOV EBX, DWORD PTR [RAM_START]    ; `movl RAM_STAR, %ebx`
+MOV EBX, DWORD PTR [RAM_START]    ; `movl RAM_START, %ebx`
 ```
 
 Second, on x86-64 the address might be RIP-relative or absolute, as in
