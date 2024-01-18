@@ -45,10 +45,12 @@ This RFC proposes formalization of the Intel syntax, by disallowing certain cons
 
 1. Indirect references shall always contain a mode specifier. Plain brackets are no longer allowed.
     ```asm
-    MOV EAX, [RCX]                         ; invalid syntax
-    MOV EAX, DWORD [RCX]                   ; invalid syntax
+    MOV EAX, [RCX]                         ; invalid: operand size and mode specifier are required
+    MOV EAX, DWORD [RCX]                   ; invalid: mode specifier is required
     MOV EAX, DWORD PTR [RCX]               ; valid: `movl (%rcx), %eax`
     VMULPD ZMM0, ZMM1, QWORD BCST [RCX]    ; valid: `vmulpd (%rcx){1to8}, %zmm1, %zmm0`
+    lea	rax, bx[rip]                       ; invalid: operand size and mode specifier are required
+    lea rax, BYTE PTR bx[RIP]              ; valid: `leaq bx(%rip), %rax`
     ```
 
 2. If an identifier follows `PTR`, `BCAST` or `OFFSET`, then it is always treated as a symbol, even when it is a keyword. In other words, only registers are enclosed within brackets. This idea is shared with GAS syntax.
