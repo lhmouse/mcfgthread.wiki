@@ -68,7 +68,14 @@ This RFC proposes formalization of the Intel syntax, by disallowing certain cons
     NOP BYTE PTR [RAX], EAX                ; valid: 0F 1F 00
     ```
 
-4. The base, index, scale and displacement parts of a memory operand shall appear uniformly. The displacement comes first, immediately following the mode specifier. If there is at least a base or index register, they are all placed in a pair of square brackets. This idea is also shared with GAS syntax.
+4. RIP-relative operands must have `RIP` as the base register.
+    ```
+    MOV EBX, DWORD PTR foo                 ; valid: `movl RAM_START, %ebx`
+                                           ; note: might cause linker errors on x86-64
+    MOV EBX, DWORD PTR foo[RIP]            ; valid: `movl RAM_START(%rip), %ebx`
+    ```
+
+5. The base, index, scale and displacement parts of a memory operand shall appear uniformly. The displacement comes first, immediately following the mode specifier. If there is at least a base or index register, they are all placed in a pair of square brackets. This idea is also shared with GAS syntax.
     ```asm
     MOV ECX, DWORD PTR [RSI+RDI*4+field]   ; invalid: `field` is not a known register
     MOV ECX, DWORD PTR field[RSI+RDI*4]    ; valid: `movl field(%rsi,%rdi,4), %ecx`
