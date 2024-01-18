@@ -29,9 +29,7 @@ MOV EBX, DWORD PTR [RAM_START]
           ; x86-64 absolute       ; 8B 1C 25 RAM_START   ; `movl RAM_START, %ebx`
 ```
 
-The first issue here is solved by interpreting it as an memory reference, but the ambiguity may still arise if the symbol results from a high-level language, such as C.
-
-When targeting x86, the Microsoft compiler decorates C identifiers: External names that denote objects or functions with the `__cdecl` or `__stdcall` calling convention are prefixed with an underscore `_`; external names that denote functions with the `__fastcall` or `__vectorcall` calling convention are prefixed with an at symbol `@`. This technique prevents symbols from conflicting with keywords in assembly.
+The first issue here is solved by interpreting it as an memory reference, but the ambiguity may still arise if the symbol results from a high-level language, such as C. When targeting x86, the Microsoft compiler decorates C identifiers: External names that denote objects or functions with the `__cdecl` or `__stdcall` calling convention are prefixed with an underscore `_`; external names that denote functions with the `__fastcall` or `__vectorcall` calling convention are prefixed with an at symbol `@`. This technique prevents symbols from conflicting with keywords in assembly.
 
 But it is no longer the case for x86-64 (as well as ARM and ARM64). If a user declares an external variable with the name `RSI`, the compiler may generate the ambiguous and incorrect
 ```asm
@@ -39,7 +37,7 @@ MOV EAX, DWORD PTR [RSI]    ; parsed as `movl (%rsi), %eax`
                             ; should have been `movl rsi, %eax`
 ```
 
-This RFC proposes formalization of the Intel syntax, by disallowing certain constructions to resolve ambiguity.
+This RFC proposes formalization of the Intel syntax, by disallowing certain constructions, to resolve ambiguity.
 
 # The Proposal
 
