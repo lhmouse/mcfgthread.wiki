@@ -64,7 +64,7 @@ This RFC proposes formalization of the Intel syntax, by disallowing certain cons
 
 3. For instructions with a dummy memory operand (`LEA`, `NOP`, etc.) and those with an uncommon size (`FXSAVE`/`FXRSTOR`, `FNSAVE`/`FNRSTOR`, etc.), `BYTE PTR` shall be used.
     ```asm
-    NOP DWORD PTR [RAX], EAX               ; invalid: use `BYTE PTR`
+    NOP DWORD PTR [RAX], EAX               ; invalid: `BYTE PTR` is requred
     NOP BYTE PTR [RAX], EAX                ; valid: 0F 1F 00
     ```
 
