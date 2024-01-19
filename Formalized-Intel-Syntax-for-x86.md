@@ -7,10 +7,10 @@ The advantages of the MASM syntax are:
 2. It is the syntax in Intel and AMD documentation.
 
 The disadvantages of the MASM syntax are:
-1. MASM is proprietary software.
+1. MASM is proprietary software, but it defines the defacto standard.
 2. The syntax has not been formally defined, and causes ambiguity sometimes.
 
-For instance, the Intel Software Developer Manual contains this line:
+For instance, the Intel Software Developer Manual contains
 ```asm
 MOV EBX, RAM_START
 ```
