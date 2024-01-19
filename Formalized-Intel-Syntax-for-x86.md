@@ -43,22 +43,23 @@ This RFC proposes formalization of the Intel syntax, by disallowing certain cons
 
 1. If an indirect reference contains a symbol, the symbol shall always follow a mode specifier (`PTR` or `BCST`) or `OFFSET`. In other words, only registers and numeric displacements are enclosed within brackets. This idea is shared with GAS syntax.
     ```asm
-    MOV EAX, [RCX]                         ; valid, symbolless: `movl (%rcx), %eax`
-    MOV EAX, DWORD [RCX]                   ; valid, abbreviated: `movl (%rcx), %eax`
     MOV EAX, DWORD PTR [RCX]               ; valid, complete: `movl (%rcx), %eax`
+    MOV EAX, DWORD [RCX]                   ; valid, abbreviated: `movl (%rcx), %eax`
+    MOV EAX, [RCX]                         ; valid, symbolless: `movl (%rcx), %eax`
     VMULPD ZMM0, ZMM1, QWORD BCST [RCX]    ; valid, complete: `vmulpd (%rcx){1to8}, %zmm1, %zmm0`
     ```
 
 2. An overriding segment register shall follow the operand and mode specifier if any; when there is no such specifier, it shall occur at the beginning of the operand.
     ```asm
-    MOV EAX, CS:[RCX]                      ; valid: `movl %cs:(%rcx), %eax`
-    MOV EAX, DWORD CS:[RCX]                ; valid: `movl %cs:(%rcx), %eax`
     MOV EAX, DWORD PTR CS:[RCX]            ; valid: `movl %cs:(%rcx), %eax`
+    MOV EAX, DWORD CS:[RCX]                ; valid: `movl %cs:(%rcx), %eax`
+    MOV EAX, CS:[RCX]                      ; valid: `movl %cs:(%rcx), %eax`
     ```
 
 3. If a valid symbol name follows `PTR`, `BCAST` or `OFFSET`, after an overriding segment register if any, then it is always treated as a symbol, even when it is a keyword.
     ```asm
-    LEA RAX, bx[RIP]                       ; invalid: `bx` is parsed as the register due to lack of a mode specifier
+    LEA RAX, bx[RIP]                       ; invalid: `bx` is parsed as the register due to lack
+                                           ;          of a mode specifier
     LEA RAX, BYTE PTR bx[RIP]              ; valid: `leaq bx(%rip), %rax`
     MOV EAX, printf                        ; invalid: `printf` is not a known register
     MOV EAX, OFFSET printf                 ; valid: `movl $printf, %eax`
@@ -77,14 +78,15 @@ This RFC proposes formalization of the Intel syntax, by disallowing certain cons
 
 5. An RIP-relative operand shall have `RIP` as its base register.
     ```asm
-    MOV EBX, DWORD PTR foo                 ; valid: `movl foo, %ebx`
-                                           ; note: might cause linker errors on x86-64
+    MOV EBX, DWORD PTR foo                 ; valid: `movl foo, %ebx`; might cause linker errors
+                                           ;        on x86-64
     MOV EBX, DWORD PTR foo[RIP]            ; valid: `movl foo(%rip), %ebx`
     ```
 
 6. The base, index, scale and displacement parts of a memory operand shall appear uniformly. The displacement comes first, immediately following the mode specifier and overriding segment register. If there is at least a base or index register, they are all placed in a pair of square brackets. This idea is also shared with GAS syntax.
     ```asm
-    MOV ECX, DWORD PTR [RSI+RDI*4+field]   ; warning: `field` is not a known register and is parsed as a symbol
+    MOV ECX, DWORD PTR [RSI+RDI*4+field]   ; warning: `field` is not a known register and is 
+                                           ;          assumed to be a symbol
     MOV ECX, DWORD PTR field[RSI+RDI*4]    ; valid: `movl field(%rsi,%rdi,4), %ecx`
     ```
 
