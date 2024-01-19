@@ -8,7 +8,7 @@ The advantages of the MASM syntax are:
 
 The disadvantages of the MASM syntax are:
 1. MASM is proprietary software, but it defines the defacto standard.
-2. The syntax has not been formally defined, and causes ambiguity sometimes.
+2. The syntax has not been formally described, and causes occasional ambiguity.
 
 For instance, the Intel Software Developer Manual contains
 ```asm
