@@ -58,7 +58,7 @@ Automatic merge failed; fix conflicts and then commit the result.
     ++>>>>>>> dev
     ```
 
-### 5. Resolve the conflict by discard changes from the base branch.
+### 5. Resolve the conflict by discard base changes.
 
 * **lh_mouse@lhmouse-xps ~/test_repo $** nano f.txt  
 * **lh_mouse@lhmouse-xps ~/test_repo $** git diff  
@@ -83,7 +83,7 @@ b3d829b base three
     one
     dev two
     ```
-### 7. Examine the history. The change from the base branch is not shown as deleted. It has vanished in thin air.
+### 7. Examine the history. The base change has vanished into thin air.
 
 * **lh_mouse@lhmouse-xps ~/test_repo $** git log -p
     ```diff
