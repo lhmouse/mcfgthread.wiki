@@ -58,7 +58,7 @@ Automatic merge failed; fix conflicts and then commit the result.
     ++>>>>>>> dev
     ```
 
-### 5. Resolve the conflict by discard base changes.
+### 5. Resolve the conflict by discarding base changes.
 
 * **lh_mouse@lhmouse-xps ~/test_repo $** nano f.txt  
 * **lh_mouse@lhmouse-xps ~/test_repo $** git diff  
