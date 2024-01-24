@@ -85,7 +85,7 @@ b3d829b base three
     one
     dev two
     ```
-### 7. Examine the history, which contains no deletion; the base change has vanished into thin air.
+### 7. Examine the history, which contains no deletion; the change has vanished into thin air.
 
 * **lh_mouse@lhmouse-xps ~/test_repo $** git log -p
     ```diff
