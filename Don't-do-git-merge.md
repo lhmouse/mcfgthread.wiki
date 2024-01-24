@@ -141,4 +141,6 @@ b3d829b base three
 
 # Conclusion
 
-Incorrect use of _git merge_ may result in invisible data loss in history. In addition, it also complicates bisecting. So, don't do git merge.
+Incorrect use of _git merge_ may result in invisible data loss in history. In addition, it also complicates bisecting.
+
+So, don't do git merge.
