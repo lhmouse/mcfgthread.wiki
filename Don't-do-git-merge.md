@@ -1,3 +1,5 @@
+# Steps to describe the issue
+
 ### 1. Create a base branch.
 
 * **lh_mouse@lhmouse-xps ~ $** mkdir test_repo/  
@@ -136,3 +138,7 @@ b3d829b base three
     @@ -0,0 +1 @@
     +one
     ```
+
+# Conclusion
+
+Incorrect use of _git merge_ may result in invisible data loss in history. In addition, it also complicates bisecting. So, don't do git merge.
