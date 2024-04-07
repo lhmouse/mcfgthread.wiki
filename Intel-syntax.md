@@ -76,3 +76,11 @@ AC_CHECK_DECL([__amd64__], AS_VAR_SET([host_asm_opt], ["-masm=intel"]))
 ```makefile
 AM_CPPFLAGS = @host_asm_opt@
 ```
+
+## meson
+
+```meson
+if meson.get_compiler('c').compiles('int foo(int a) { return a + 1; }', args: [ '-masm=intel' ])
+  add_project_arguments('-masm=intel', language: [ 'c', 'cpp' ])
+endif
+```
