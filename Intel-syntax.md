@@ -69,6 +69,8 @@ OBJDUMP='objdump -Mintel-mnemonic'
 ```m4
 AC_CHECK_DECL([__i386__], AS_VAR_SET([host_asm_opt], ["-masm=intel -msse2 -mfpmath=sse"]))
 AC_CHECK_DECL([__amd64__], AS_VAR_SET([host_asm_opt], ["-masm=intel"]))
+## ...
+AC_SUBST([host_asm_opt])
 ```
 
 ### Makefile.am
