@@ -17,7 +17,7 @@ The wrong order of operands is inexcusable, and seen nowhere else. Even some mor
 
 If the AT&T syntax was better, why do `addps` etc. have no operand size suffixes like `movl` etc. do, and why is `movl 0x1234,%eax` not `movl (0x1234),%eax`, and why is `jmpq *%rax` not `jmpq (%rax)`? And why is there not an AT&T clone for ARM, MIPS, RISC-V, etc.?
 
-Those are just random choices that happen to be there, work by accident, and probably nobody wants to fix either because people are used to it or they are incompetent or they don't care, whatever. It was Plan 9 dogs [who couldn't stop making mistakes](https://codereview.appspot.com/133740043#msg6) and earned consequent infamy for themselves.
+Those are just random choices that happen to be there, work by accident, and probably nobody wants to fix either because people are used to it or they are incompetent or they just don't care, whatever. It was Plan 9 dogs [who couldn't stop making mistakes](https://codereview.appspot.com/133740043#msg6) and earned consequent infamy for themselves.
 
 And [Why no one should use the AT&T syntax ever, for any reason, under any circumstances](https://outerproduct.net/2021-02-13_att-asm.html):
 
