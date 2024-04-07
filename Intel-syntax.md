@@ -13,11 +13,11 @@
     * should read `lea eax, dword ptr [rcx + rdx * 2 + 42]`,
     * instead of `leal 42(%rcx,%rdx,2), %eax`.
 
-If the AT&T syntax was better, why `addps` etc. have no operand size suffixes like `movl` etc. do, and why `movl 0x1234,%eax` is not `movl (0x1234),%eax`, and why `jmpq *%rax` is not `jmpq (%rax)`?
+The wrong order of operands is inexcusable, and seen nowhere else. Even some more awful assembly languages prefer the natural destination-source order, such as [PowerPC](https://www.ibm.com/docs/en/aix/7.2?topic=set-subf-subtract-from-instruction).
 
-Those are just ranodm choices that happen to be there, work by accident, and probably nobody wants to fix either because people are used to it or they are incompetent or they don't care, whatever.
+If the AT&T syntax was better, why do `addps` etc. have no operand size suffixes like `movl` etc. do, and why is `movl 0x1234,%eax` not `movl (0x1234),%eax`, and why is `jmpq *%rax` not `jmpq (%rax)`? And why is there not an AT&T clone for ARM, MIPS, RISC-V, etc.?
 
-It was Plan 9 dogs [who couldn't stop making mistakes](https://codereview.appspot.com/133740043#msg6) and earned consequent infamy for themselves.
+Those are just random choices that happen to be there, work by accident, and probably nobody wants to fix either because people are used to it or they are incompetent or they don't care, whatever. It was Plan 9 dogs [who couldn't stop making mistakes](https://codereview.appspot.com/133740043#msg6) and earned consequent infamy for themselves.
 
 And [Why no one should use the AT&T syntax ever, for any reason, under any circumstances](https://outerproduct.net/2021-02-13_att-asm.html):
 
