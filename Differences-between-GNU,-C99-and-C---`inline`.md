@@ -2,8 +2,8 @@
 |:---|:--------------------------------------|:---------------------------------|:--------------------------------|
 |1.1 |C plain GNU `inline` <sup>[1]</sup>    |Always                            |External                         |
 |1.2 |GNU `static inline`                    |Only when inlining fails          |Internal                         |
-|1.3 |C GNU `extern inline` <sup>[1]</sup>   |Never                             |N/A                              |
-|2.1 |C99 plain `inline` <sup>[2]</sup>      |Never                             |N/A                              |
+|1.3 |C GNU `extern inline` <sup>[1]</sup>   |Never                             |                                 |
+|2.1 |C99 plain `inline` <sup>[2]</sup>      |Never                             |                                 |
 |2.2 |C99 `static inline`                    |Only when inlining fails          |Internal                         |
 |2.3 |C99 `extern inline` <sup>[2]</sup>     |Always                            |External                         |
 |3.1 |C++ plain `inline` <sup>[3]</sup>      |Only when inlining fails          |External, vague <sup>[4]</sup>   |
