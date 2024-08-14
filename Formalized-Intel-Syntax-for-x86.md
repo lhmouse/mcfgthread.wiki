@@ -8,7 +8,7 @@ The advantages of the MASM syntax are:
 
 The disadvantages of the MASM syntax are:
 1. MASM is proprietary software, but it defines the defacto standard.
-2. It does not match some mnemonics well. For example, `cvtsi2sd` reads 'scalar integer to scalar double' i.e. source precedes destination, but it's actually `cvtsi2sd xmm0, rax` i.e.  destination precedes source.
+2. It does not match some mnemonics well. For example, `cvtsi2sd` reads 'ConVerT Scalar Integer TO Scalar Double' i.e. source precedes destination, but it's actually `cvtsi2sd xmm0, rax` i.e.  destination precedes source.
 3. The syntax has not been formally described, and causes occasional ambiguity.
 
 For instance, the Intel Software Developer Manual contains
