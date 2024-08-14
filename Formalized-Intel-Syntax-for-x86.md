@@ -37,7 +37,7 @@ When targeting x86, the Microsoft compiler decorates C identifiers: External nam
 But it is no longer the case for x86-64, as well as ARM and ARM64. If a user declares an external variable with the name `RSI`, the compiler may generate the ambiguous and incorrect
 ```asm
 MOV EAX, DWORD PTR [RSI]    ; parsed as `movl (%rsi), %eax`
-                            ; should have been `movl rsi, %eax`
+                            ; should have been `movl RSI, %eax`
 ```
 
 This RFC proposes formalization of the Intel syntax, by disallowing certain constructions, to resolve ambiguity.
