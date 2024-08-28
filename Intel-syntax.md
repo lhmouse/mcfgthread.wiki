@@ -13,7 +13,7 @@
     * should read `lea eax, dword ptr [rcx + rdx * 2 + 42]`,
     * instead of `leal 42(%rcx,%rdx,2), %eax`.
 
-The wrong order of operands is inexcusable and shameful, seen nowhere else. Even some more awful assembly languages prefer the natural destination-source order, such as [PowerPC](https://www.ibm.com/docs/en/aix/7.2?topic=set-subf-subtract-from-instruction).
+The wrong order of operands is inexcusable and shameful, seen on x86 and m68k but nowhere else. Even some more awful assembly languages prefer the natural destination-source order, such as [PowerPC](https://www.ibm.com/docs/en/aix/7.2?topic=set-subf-subtract-from-instruction).
 
 If the AT&T syntax was better, why do `addps` etc. have no operand size suffixes like `movl` etc. do? And why is `movl 0x1234,%eax` not `movl (0x1234),%eax`? And why is `jmpq *%rax` not `jmpq (%rax)`? And why is there not an AT&T clone for AVR, ARM, MIPS, RISC-V, etc.?
 
