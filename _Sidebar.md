@@ -1,9 +1,8 @@
 # Index
 
 1. [[Home]]
-2. [[Benchmarking]]
-3. [[Introduction to the MCF Gthread Mutex]]
-4. [[Implementation details]]
+2. [[Introduction to the MCF Gthread Mutex]]
+3. [[Implementation details]]
 
 # Principles
 
