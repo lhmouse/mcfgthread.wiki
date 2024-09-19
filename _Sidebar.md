@@ -1,13 +1,8 @@
-# Index
-
-1. [[Home]]
-2. [[Introduction to the MCF Gthread Mutex]]
-3. [[Implementation details]]
-
 # Principles
 
 1. [Lockless Inc.](http://locklessinc.com/articles/keyed_events/)
 2. [Joe Duffy's Blog](http://joeduffyblog.com/2006/11/28/windows-keyed-events-critical-sections-and-new-vista-synchronization-features/)
+3. [[Introduction to the MCF Gthread Mutex]]
 
 # Prebuilt Binaries
 
