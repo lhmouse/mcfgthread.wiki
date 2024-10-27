@@ -51,7 +51,7 @@ But if it was AT&T syntax, they would not allow you to put symbols or contants i
     __asm__ ("movq %%gs: %c1+%c2*8 , %0" : "=r"(value) : "e"(offset), "e"(index));
 ```
 
-Then how would you know which is the correct one to use? That's a question for AT&T dogs to answer.
+Be advised, constants can be a result of optimization! Then how would you know which is the correct one to use? That's a question for AT&T dogs to answer.
 
 ## GCC and Clang
 
