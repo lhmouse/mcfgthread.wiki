@@ -41,7 +41,7 @@ fast_tls_get_value(uint32_t offset, uint32_t index)
 
 It does not matter what the heck you put in `[]`. No matter whether the argument is a register or a constant, it's always correct: https://gcc.godbolt.org/z/8E9zMhWT9
 
-But if it was AT&T syntax, they would not allow you to put symbols or contants in `()`, and they would not allow you to put registers outside `()`. Then there is not uniformed template for this function; it has to be one of:
+But if it was AT&T syntax, they would not allow you to put symbols or contants in `()`, and they would not allow you to put registers outside `()`. Then suddenly, there is no uniformed template for this function; it has to be one of:
 
 ```c
     __asm__ ("movq %%gs:  (%1,%2,8), %0" : "=r"(value) : "r"(offset), "r"(index));
