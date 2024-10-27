@@ -44,6 +44,7 @@ It does not matter what the heck you put in `[]`. No matter whether the argument
 But if it was AT&T syntax, they would not allow you to put symbols or contants in `()`, and they would not allow you to put registers outside `()`. Then suddenly, there is no uniformed template for this function; it has to be one of:
 
 ```c
+    //          "r" -> register; "e" -> constant ---------v------------v
     __asm__ ("movq %%gs:  (%1,%2,8), %0" : "=r"(value) : "r"(offset), "r"(index));
     __asm__ ("movq %%gs: %c1(,%2,8), %0" : "=r"(value) : "e"(offset), "r"(index));
     __asm__ ("movq %%gs:(%1,,%c2*8), %0" : "=r"(value) : "r"(offset), "e"(index));
