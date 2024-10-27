@@ -1,4 +1,4 @@
-# The AT&T syntax is a horrible mistake. The decision to put up with that piece of evilness is even more horrible.
+## The AT&T syntax is a horrible mistake. The decision to put up with that piece of evilness is even more horrible.
 
 1. xmm0 = xmm1 * xmm2 + xmm3
     * should read `vfmaddpd xmm0, xmm1, xmm2, xmm3`,
@@ -24,6 +24,33 @@ And [Why no one should use the AT&T syntax ever, for any reason, under any circu
 > _Everybody_ uses Intel! And I mean, everybody. Every assembler, every disassembler, every reverse-engineering tool, every debugger. Documentation from Intel and AMD’s official manuals, as well as most of the unofficial ones. Inline assemblers for the D, Rust, and Zig reference compilers, and Microsoft’s C compiler.
 > 
 > Everybody except for GCC and the GNU toolchain (and its clones, Clang and TCC), who just have to be different.[8](https://outerproduct.net/2021-02-13_att-asm.html#f8) All the cool kids are doing it, why won’t you? Even assemblers for other architectures use syntax that looks a lot like Intel syntax. Even the Plan 9 assembler, made by many of the same AT&T employees who made Unix and the original AT&T assembler, walks back on some of AT&T’s horrible mistakes (though unfortunately none of the important ones).[9](https://outerproduct.net/2021-02-13_att-asm.html#f9)
+
+## Inline assembly to the hell
+
+When it comes to inline assembly, for example:
+
+```c
+void*
+fast_tls_get_value(uint32_t offset, uint32_t index)
+  {
+    void* value;
+    __asm__ ("mov %0, QWORD PTR gs:[%1 + %2 * 4]" : "=r"(value) : "re"(offset), "re"(index));
+    return value;
+  }
+```
+
+It does not matter what the heck you put in `[]`. No matter whether the argument is a register or a constant, it's always correct: https://gcc.godbolt.org/z/8E9zMhWT9
+
+But if it was AT&T syntax, they would not allow you to put symbols or contants in `()`, and they would not allow you to put registers outside `()`. Then there is not uniformed template for this function; it has to be one of:
+
+```c
+    __asm__ ("movq %%gs:  (%1,%2,8), %0" : "=r"(value) : "r"(offset), "r"(index));
+    __asm__ ("movq %%gs: %c1(,%2,8), %0" : "=r"(value) : "e"(offset), "r"(index));
+    __asm__ ("movq %%gs:(%1,,%c2*8), %0" : "=r"(value) : "r"(offset), "e"(index));
+    __asm__ ("movq %%gs: %c1+%c2*8 , %0" : "=r"(value) : "e"(offset), "e"(index));
+```
+
+Then how would you know which is the correct one to use? It's AT&T dogs who shall answer that.
 
 ## GCC and Clang
 
