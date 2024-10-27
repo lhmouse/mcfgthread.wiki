@@ -34,12 +34,12 @@ void*
 fast_tls_get_value(uint32_t offset, uint32_t index)
   {
     void* value;
-    __asm__ ("mov %0, QWORD PTR gs:[%1 + %2 * 4]" : "=r"(value) : "re"(offset), "re"(index));
+    __asm__ ("mov %0, QWORD PTR gs:[%1 + %2 * 8]" : "=r"(value) : "re"(offset), "re"(index));
     return value;
   }
 ```
 
-It does not matter what the heck you put in `[]`. No matter whether the argument is a register or a constant, it's always correct: https://gcc.godbolt.org/z/8E9zMhWT9
+It does not matter what the heck you put in `[]`. No matter whether the argument is a register or a constant, it's always correct: https://gcc.godbolt.org/z/bnsMT1jdf
 
 But if it was AT&T syntax, they would not allow you to put symbols or contants in `()`, and they would not allow you to put registers outside `()`. Then suddenly, there is no uniformed template for this function; it has to be one of:
 
@@ -50,7 +50,7 @@ But if it was AT&T syntax, they would not allow you to put symbols or contants i
     __asm__ ("movq %%gs: %c1+%c2*8 , %0" : "=r"(value) : "e"(offset), "e"(index));
 ```
 
-Then how would you know which is the correct one to use? It's AT&T dogs who shall answer that.
+Then how would you know which is the correct one to use? That's a question for AT&T dogs to answer.
 
 ## GCC and Clang
 
