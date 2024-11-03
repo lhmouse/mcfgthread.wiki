@@ -10,7 +10,7 @@
     * should read `fsub st(3), st`,
     * instead of `fsubr %st, %st(3)` which has [the bug only because of its retardness about order of operands](https://sourceware.org/binutils/docs/as/i386_002dBugs.html).
 4. eax = ecx + edx * 2 + 42
-    * should read `lea eax, dword ptr [rcx + rdx * 2 + 42]`,
+    * should read `lea eax, DWORD PTR [rcx + rdx * 2 + 42]`,
     * instead of `leal 42(%rcx,%rdx,2), %eax`.
 
 The wrong order of operands is inexcusable and shameful, seen on x86 and m68k but nowhere else. Even some more awful assembly languages prefer the natural destination-source order, such as [PowerPC](https://www.ibm.com/docs/en/aix/7.2?topic=set-subf-subtract-from-instruction).
@@ -44,7 +44,8 @@ It does not matter what the heck you put in `[]`. No matter whether the argument
 But if it was AT&T syntax, they would not allow you to put symbols or contants in `()`, and they would not allow you to put registers outside `()`. Then suddenly, there is no uniformed template for this function; it has to be one of:
 
 ```c
-    //          "r" -> register; "e" -> constant ---------v------------v
+    //                              "r" for register; "e" for constant
+    //                                \-------------------v------------v
     __asm__ ("movq %%gs:  (%1,%2,8), %0" : "=r"(value) : "r"(offset), "r"(index));
     __asm__ ("movq %%gs: %c1(,%2,8), %0" : "=r"(value) : "e"(offset), "r"(index));
     __asm__ ("movq %%gs:(%1,,%c2*8), %0" : "=r"(value) : "r"(offset), "e"(index));
