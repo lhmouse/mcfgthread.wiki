@@ -6,7 +6,7 @@ If GCC is configured with `--enable-threads=mcf`:
 2. It has `-lmcfgthread -lntdll` as default libraries. (NTDLL is only needed for static linking.)
 3. It installs '_gthr-mcf.h_' as '_bits/gthr-default.h_', which is just a wrapper for '_mcfgthread/gthr.h_'.
 
-In libgcc, most use of threading infrastructure is internal. In libstdc++ there are some public functions, which, when `__USING_MCFGTHREAD__` is defined, should be redirected to MCF implementations:
+In libgcc, most use of threading infrastructure is internal. In libstdc++, there are some public functions, which, when `__USING_MCFGTHREAD__` is defined, should be redirected to MCF implementations:
 
 1. `__cxa_thread_atexit(dtor, obj, dso)`: On Linux it is provided in libstdc++ and jumps to `__cxa_thread_atexit_impl(dtor, obj, dso)` in libc. Recent mingw-w64 provides this function, so it should be opted out to prefer the mingw-w64 one.
 2. `__cxa_guard_acquire(guard)`: On Linux it is implemented with futex. On most other platforms it is implemented with a single static mutex. It should be opted to call `__MCF_cxa_guard_acquire(guard)`.
