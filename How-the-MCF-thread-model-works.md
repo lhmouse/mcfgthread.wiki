@@ -1,5 +1,7 @@
 [The now committed patch](https://gcc.gnu.org/git/?p=gcc.git;a=commit;h=f036d759ecee538555fa8c6b11963e4033732463) implements compiler, linker and standard library support for the MCF thread model. The CRT part has not been committed to mingw-w64.
 
+### Changes to GCC
+
 If GCC is configured with `--enable-threads=mcf`:
 
 1. It has `__USING_MCFGTHREAD__` as a pre-defined macro, which enables special code paths in libstdc++ and mingw-w64 CRT.
@@ -12,6 +14,8 @@ In libgcc, most use of threading infrastructure is internal. In libstdc++, there
 2. `__cxa_guard_acquire(guard)`: On Linux it is implemented with futex. On most other platforms it is implemented with a single static mutex. It should be opted to call `__MCF_cxa_guard_acquire(guard)`.
 3. `__cxa_guard_release(guard)`: It is opted to call `__MCF_cxa_guard_release(guard)`.
 4. `__cxa_guard_abort(guard)`: It is opted to call `__MCF_cxa_guard_abort(guard)`.
+
+### Changes to mingw-w64
 
 The mingw-w64 CRT needs these changes:
 
