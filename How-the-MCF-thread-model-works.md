@@ -19,7 +19,7 @@ In libgcc, most use of threading infrastructure is internal. In libstdc++, there
 
 The mingw-w64 CRT needs these changes:
 
-1. Some process-termination routines in the Microsoft CRT effect non-standard behavior and have to be replaced (https://github.com/msys2/MINGW-packages/issues/2519). Because the Microsoft `exit()` should not be called any more, it is necessary to flush standard files after static destructors. This is done be calling `__MCF_cxa_atexit(fflush, NULL, &__dso_handle)` _before_ `__main()`.
+1. Some process-termination routines in the Microsoft CRT effect non-standard behavior and have to be replaced (https://github.com/msys2/MINGW-packages/issues/2519). Because the Microsoft `exit()` should not be called any more, it is necessary to flush standard files after static destructors. This is done by calling `__MCF_cxa_atexit(fflush, NULL, &__dso_handle)` _before_ `__main()`.
 2. If a DLL entry-point function receives a `DLL_PROCESS_DETACH` notification, it shall call `__MCF_cxa_finalize(&__dso_handle)`, as specified by the Itanium C++ ABI.
 3. `_Exit(status)`: It is opted to call `__MCF__Exit(status)`.
 4. `_exit(status)`: It is equivalent to `_Exit(status)`, and is opted to call `__MCF__Exit(status)`.
