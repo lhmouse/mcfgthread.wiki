@@ -1,1 +1,1 @@
-[![CC BY-SA 4.0](https://licensebuttons.net/l/by-sa/4.0/80x15.png)](https://creativecommons.org/licenses/by-sa/4.0/) Copyleft 2016 - 2024, LH_Mouse. All wrongs reserved.
+[![CC BY-SA 4.0](https://licensebuttons.net/l/by-sa/4.0/80x15.png)](https://creativecommons.org/licenses/by-sa/4.0/) Copyleft 2016-2025, LH_Mouse. All wrongs reserved.
